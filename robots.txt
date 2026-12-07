@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amsach.github.io/sitemap.xml
+Sitemap: https://amsach.github.io/atrium-3d/sitemap.xml
