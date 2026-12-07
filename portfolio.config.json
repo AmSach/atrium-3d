@@ -2,17 +2,17 @@
   "identity": {
     "name": "Aman Sachan",
     "roleTitle": "Systems & Edge AI Researcher",
-    "domain": "amsach.github.io",
+    "domain": "amsach.github.io/atrium-3d",
     "location": "India",
     "timezone": "Asia/Kolkata"
   },
   "about": {
     "headline": "If the hardware says it won't fit, I rewrite the math until it flies.",
-    "intro": "117 public repos ranked hardest-first, 182 upstream open-source PRs across core runtimes, and working binaries.",
+    "intro": "117 public repos ranked hardest-first, 182 upstream open-source PRs across core runtimes, and working binaries built without cloud wrappers.",
     "bio": [
-      "I build things people say are mathematically impossible on consumer hardware: slicing 35B MoE parameters into a 6 GB laptop RTX 4050 (MAPLE w/ Qwen4 integrated, 45-101 tok/s), writing dual-lane division-free SIMD range coders that outrun Zstd L22 and Brotli-11 (Middleout-Lattice, 378.7 MB/s decode, 7.180 Weissman), shipping a full 3D Survival FPS game engine in a 400 KB zero-framework pure C++ executable, and hitting sub-100ms semantic voxel SLAM on Jetson Nano.",
-      "Across open source, I have authored 182 external pull requests (59 merged across 53 repos, 65 open, 58 submitted) touching everything from math kernels and static analysis to editors, kernels, and C/Rust/Go toolchains: tensorflow/tensorflow (#117023 MERGED), microsoft/vscode (#313804 OPEN), rmartin16/qbittorrent-api (#627-#628 MERGED), Chuyu-Team/Dism-Multi-language (#1185 MERGED), thepowersgang/mrustc (#413 MERGED), openags/paper-search-mcp (#72 & #85 MERGED), semgrep/semgrep (#11670 OPEN), airbnb/lottie-web (#3203 OPEN), golang/tools (#645 OPEN), bugsink/bugsink (#382 MERGED), plus upstream patches submitted to redis/redis (#15117), kubernetes/kubernetes (#138609), golang/go (#78988), nodejs/node (#63004), rust-lang/rust (#155862), python/cpython (#149042), openssl/openssl (#30992), BerriAI/litellm (#28738), and run-llama/llama_index (#22067).",
-      "On the domain & strategy side, I study Business Analytics at IIFT Kakinada and lead consulting at 180 Degrees Consulting, shipping the Defence Space Agency iDEX PRIME X #9 Rs 10Cr orbital contingency simulator (DefSpace), C++20 lock-free HFT arbitrage engines, and national podium hardware builds at IIT Bombay Techfest, IIT Kanpur Techkriti, ISRO Antariksh, IIM Bangalore, and IIM Indore."
+      "I build systems people insist belong in data centers and force them onto consumer hardware: slicing 35B MoE parameters into a 6 GB laptop RTX 4050 at 101 tok/s (MAPLE w/ Qwen4 integrated), writing dual-lane division-free SIMD range coders outrunning Zstd L22 and Brotli-11 (Middleout-Lattice, 378.7 MB/s decode, 7.180 Weissman), shipping a full 3D Survival FPS game engine in a 400 KB raw C++ Win32 binary (Attempt), prototyping Neural ODE non-token LLMs (CMF-Infinity), and sustaining <100ms semantic voxel SLAM on Jetson Nano (VoxelNav + GhostPilot).",
+      "Across open source, I have authored 182 external pull requests (59 merged across 53 repos, 65 open, 58 submitted) spanning numerical kernels, editors, compilers, and core infrastructure: tensorflow/tensorflow (#117023 MERGED), microsoft/vscode (#313804 OPEN), rmartin16/qbittorrent-api (#627-#628 MERGED), Chuyu-Team/Dism-Multi-language (#1185 MERGED), thepowersgang/mrustc (#413 MERGED), openags/paper-search-mcp (#72/#85 MERGED), semgrep/semgrep (#11670 OPEN), airbnb/lottie-web (#3203 OPEN), golang/tools (#645 OPEN), bugsink/bugsink (#382 MERGED), plus upstream submissions to redis/redis (#15117), kubernetes/kubernetes (#138609), golang/go (#78988), nodejs/node (#63004), rust-lang/rust (#155862), python/cpython (#149042), openssl/openssl (#30992), BerriAI/litellm (#28738), and run-llama/llama_index (#22067).",
+      "On hardware & strategy, I study Business Analytics at IIFT Kakinada and lead consulting at 180 Degrees Consulting, shipping CoreXY multi-material 3D bio-printer CAD (1.38M edges), the Defence Space Agency iDEX PRIME X #9 Rs 10Cr orbital contingency simulator (DefSpace), C++20 lock-free HFT arbitrage (LatencyEngine), and national podium hardware builds at IIT Bombay Techfest, IIT Kanpur Techkriti, ISRO Antariksh, IIM Bangalore, and IIM Indore."
     ],
     "availability": "IIFT Kakinada · Open Source Systems & Edge AI",
     "contactLabel": "Email",
@@ -30,15 +30,17 @@
     "scope": [
       "Sub-2-BPW MoE Compression",
       "SIMD Entropy Coders",
-      "C++20 HFT & 3D Engines",
-      "ROS2 & Drone SLAM",
-      "Neural ODE LLMs",
-      "Upstream OSS Compilers & Tools"
+      "C++20 HFT & 400KB 3D Engine",
+      "ROS2 & GPS-Denied UAV SLAM",
+      "Neural ODE Field Models",
+      "CoreXY CAD & Orbital Sims",
+      "Upstream Compilers & Tools"
     ],
+    "budget": [],
     "blocks": [
       [
         "Core Stack",
-        ["C++20 / AVX2 / Win32", "Python / PyTorch / CUDA", "GGUF / llama.cpp", "ROS2 / Nav2 / VINS-Mono", "TypeScript / WebGL / Redis"]
+        ["C++20 / AVX2 / Win32", "Python / PyTorch / CUDA", "GGUF / llama.cpp / Rust WASM", "ROS2 / Nav2 / VINS-Mono", "TypeScript / WebGL / Redis"]
       ],
       [
         "Merged OSS PRs (59)",
@@ -90,46 +92,138 @@
   "projects": [
     {
       "slot": "btq",
-      "title": "MAPLE",
+      "shape": "btq",
+      "title": "MAPLE + Qwen4",
       "kind": "65* // Sub-2-BPW MoE",
-      "headline": "MAPLE (+ qwen4/): 35B MoEs in 6GB VRAM at 101 tok/s.",
-      "desc": "Structural GGUF binary surgery with Hessian imatrix saliency. Shrinks DeepSeek-V2-Lite to 4.50 GiB (101.08 tok/s), Gemma 4 26B to 4.75 GB (52.13 tok/s), and Qwen4-35B-A3B (qwen4/) to 5.96 GB hitting 94% ARC-C.",
+      "headline": "MAPLE: Running 35B MoEs at 101 tok/s in 6GB laptop VRAM.",
+      "desc": "No API wrappers. Physical GGUF surgery using Hessian imatrix saliency. Sliced DeepSeek-V2-Lite to 4.50 GiB (101.08 tok/s), Gemma 4 26B to 4.75 GB (52.13 tok/s, 71.95% HE), and Qwen4-35B-A3B under 5.96 GB hitting 94% ARC-C.",
       "role": "Lead Creator",
       "tags": ["PyTorch", "GGUF", "CUDA"],
-      "captions": ["Binary MoE Surgery", "Qwen4 + RTX 4050 Evals"],
+      "captions": [
+        "RTX 4050 Decode Latency Breakdown (101.08 tok/s)",
+        "4-Stage Hessian Saliency & Logit-Masking Surgery",
+        "MLSys Paper Preprint: Long-Tail Expert Sparsity",
+        "Qwen4-35B-A3B in qwen4/ (94% ARC-C, 5.96 GB EN)"
+      ],
       "url": "https://github.com/AmSach/maple"
     },
     {
       "slot": "shield-tower",
-      "title": "Middleout",
+      "shape": "shieldTower",
+      "title": "Middleout Codec",
       "kind": "7.18 Weissman // C++",
-      "headline": "Middleout-Lattice: SIMD WaveRC-2 vs Zstd & Brotli.",
-      "desc": "Pure C++ entropy coder using dual-lane division-free WaveRC-2, branchless MTF-1, and Linear SA-IS. Hits 19.68 ms (5.03x) on Canterbury at 378.7 MB/s decode and 7.180 Weissman on meshes, plus KVQuant & BitForge.",
+      "headline": "Middleout-Lattice: SIMD range coder beating Zstd & Brotli.",
+      "desc": "Built a division-free dual-lane WaveRC-2 range coder and Linear SA-IS suffix sort in pure C++. Crushes Canterbury in 19.68 ms (5.03x) at 378.7 MB/s decode, 7.180 Weissman on meshes, plus KVQuant (7*) & BitForge.",
       "role": "Systems Architect",
       "tags": ["C++", "AVX2 SIMD", "Win32"],
-      "captions": ["WaveRC-2 Engine", "Weissman Leaderboard"],
+      "captions": [
+        "WaveRC-2 Dual-Lane Range Coder (378.7 MB/s Decode)",
+        "Weissman & Lossless Corpus Leaderboard vs Zstd & Brotli",
+        "Linear SA-IS Suffix Sort + Branchless MTF-1 Pipeline",
+        "KVQuant (7* INT2/INT4) + BitForge MCU Quantization Stack"
+      ],
       "url": "https://github.com/AmSach/middleout-lattice"
     },
     {
       "slot": "bynar",
-      "title": "VoxelNav",
+      "shape": "bynar",
+      "title": "VoxelNav + UAV",
       "kind": "32* // ROS2 & SLAM",
-      "headline": "VoxelNav + GhostPilot: Sub-100ms ROS2 Drone SLAM.",
-      "desc": "C++17 ROS2 Nav2 semantic 3D voxel costmap under 100ms on Jetson Nano, paired with GhostPilot (VINS-Mono + LLM missions). Podiumed at IIT Bombay Techfest, IIT Kanpur Techkriti, and ISRO Antariksh Top-50.",
-      "role": "Hardware & Autonomy Lead",
+      "headline": "VoxelNav & GhostPilot: Sub-100ms SLAM for GPS-denied drones.",
+      "desc": "GPS dies indoors, so I built the eyes. VoxelNav (26* C++17 Nav2 semantic 3D costmap under 100ms on Jetson Nano), GhostPilot (6* VINS-Mono SLAM + LLM mission compiler), and SignalHop ESP32 acoustic mesh.",
+      "role": "Autonomy Lead",
       "tags": ["C++17", "ROS2", "VINS-Mono"],
-      "captions": ["Semantic Costmap", "VINS-Mono Autonomy"],
+      "captions": [
+        "Foxglove ROS2 Semantic 3D Voxel Costmap",
+        "GhostPilot MAVLink GPS-Denied Optical Flow HUD",
+        "Sub-100ms Jetson Nano 20Hz LiDAR + 200Hz IMU Fusion",
+        "IIT Bombay Techfest, IIT Kanpur Techkriti & ISRO Podiums"
+      ],
       "url": "https://github.com/AmSach/voxelnav"
     },
     {
-      "slot": "map",
-      "title": "All 117 Systems",
-      "kind": "400KB C++ & Defense",
-      "headline": "Attempt3D (400KB C++), CMF Neural ODE & 117 Repos.",
-      "desc": "Full archive: attempt-3d-engine (3D FPS game in 400 KB C++ Win32), CMF-Infinity (Neural ODE LLM), LatencyEngine (C++20 lock-free HFT), DefSpace (iDEX PRIME X #9 Rs 10Cr), SOS, and 110+ builds.",
-      "role": "Full Catalog Index",
-      "tags": ["Pure C++", "C++20 HFT", "117 Systems"],
-      "captions": ["Systems Frontier", "Open Complete Neovim Catalog"],
+      "slot": "cmf",
+      "shape": "idle",
+      "title": "CMF Neural ODE",
+      "kind": "149 Files // ODE LLM",
+      "headline": "CMF-Infinity: Continuous Meaning Field ODEs replacing tokens.",
+      "desc": "Why freeze thought into discrete softmax buckets? Built a 149-file Python + C++/CUDA prototype solving dz/dt = F_theta(z,c,t) with dilated CNN context encoders and RK4 trajectories stable over 100k tokens.",
+      "role": "Principal Researcher",
+      "tags": ["Python", "CUDA", "Neural ODE"],
+      "captions": [
+        "Continuous Latent Trajectory Manifold Helix z(t)",
+        "100k-Token Rollout Stability vs Mamba-2 & GPT-2",
+        "Dilated Context Gravity Ripples & Field Interference",
+        "Gradient Flow Audit & O(1) VRAM Context Scaling"
+      ],
+      "url": "https://github.com/AmSach/CMF-Infinity"
+    },
+    {
+      "slot": "attempt",
+      "shape": "shieldTower",
+      "title": "Attempt 3D C++",
+      "kind": "400 KB // Pure C++",
+      "headline": "Attempt 3D: Full FPS game engine & physics in 400 KB C++.",
+      "desc": "No Unreal. No Unity. No bloat. Built a custom 3D software rasterizer, Euler 6-DOF camera, procedural HD meshes, drivable spring-damper vehicle physics, spatial WAV audio & zombie AI in a 400 KB EXE.",
+      "role": "Engine Author",
+      "tags": ["Pure C++", "Win32", "3D Engine"],
+      "captions": [
+        "400 KB Standalone Win32 C++ Game Engine Architecture",
+        "Software Perspective Rasterizer & 6-DOF Camera Pipeline",
+        "Drivable Spring-Damper Vehicle Physics & Zombie Swarm FSM",
+        "Procedural Mesh Synthesizer & 3D Positional Stereo WAV Mixer"
+      ],
+      "url": "https://github.com/AmSach/attempt-3d-engine"
+    },
+    {
+      "slot": "hardware",
+      "shape": "bynar",
+      "title": "Hardware + CAD",
+      "kind": "1.38M Edges // iDEX #9",
+      "headline": "CoreXY Bio-Printer CAD, TPMS Lattices & DefSpace iDEX #9.",
+      "desc": "Engineered a 1.38M-edge CoreXY + Quad-Z multi-material bio-printer and 1.22M-edge trabecular TPMS scaffolds in AutoCAD alongside DefSpace (Defence Space Agency iDEX PRIME X #9 Rs 10Cr Grant simulator).",
+      "role": "CAD & Sim Architect",
+      "tags": ["AutoCAD 3D", "Orbital Sim", "Kinematics"],
+      "captions": [
+        "CoreXY + Quad-Z Dual-Toolhead Isometric CAD (1.38M Edges)",
+        "Trabecular TPMS Scaffold Wireframe Audit (1.22M Edges)",
+        "Printed Precision Toolchanger Kinematics Assembly",
+        "DefSpace iDEX PRIME X #9 Rs 10Cr Grant Orbital Simulator"
+      ],
+      "url": "https://github.com/AmSach/DefSpace"
+    },
+    {
+      "slot": "ai-apps",
+      "shape": "btq",
+      "title": "HyperScale + Med",
+      "kind": "CUDA 8K // Rust WASM",
+      "headline": "HyperScale AI & AgadaHealth: CUDA 8K upscaler & Rust WASM OCR.",
+      "desc": "Shipped working replacements for overpriced bloat: HyperScale AI runs SD texture synthesis + HAT-GAN 4x in under 3 mins on local CUDA ($0 Topaz killer); AgadaHealth pairs Rust WASM glare removal + BM25 for 90% cheaper med salts.",
+      "role": "Creator & Builder",
+      "tags": ["CUDA HAT", "Rust WASM", "Offline OCR"],
+      "captions": [
+        "HyperScale AI Studio: Built-in-My-Room Topaz Killer",
+        "Real 4x HAT-GAN + SD Hybrid Texture Synthesis Before/After",
+        "AgadaHealth: CDSCO/Jan Aushadhi Search & Rust WASM Glare Fix",
+        "Zero-Cloud CUDA 8K Synthesis & Local Medical Strip Pipeline"
+      ],
+      "url": "https://github.com/AmSach/hyperscale-ai"
+    },
+    {
+      "slot": "all-117",
+      "shape": "map",
+      "title": "HFT + SOS + 117",
+      "kind": "C++20 // 182 OSS PRs",
+      "headline": "C++20 Lock-Free HFT, 863-File SOS OS & All 117 Public Repos.",
+      "desc": "The rest of the arsenal: LatencyEngine (C++20 lock-free arbitrage & 15-65% delta-neutral funding), SOS (863-file Redis MCP Agent OS), Decision Engine (51-test econometrics), AlphaDesk Quant, and 182 upstream PRs.",
+      "role": "Full Catalog",
+      "tags": ["C++20 HFT", "182 PRs", "117 Repos"],
+      "captions": [
+        "LatencyEngine C++20 Lock-Free Ring Buffer & Funding Stack",
+        "SOS (863 Files) + KernelWeave + Decision Analytics Engine",
+        "182 Upstream PRs: tensorflow, vscode, redis, k8s, go, rust, qbittorrent",
+        "Open Full 117-Repo Neovim Showcase at amsach.github.io/site/"
+      ],
       "url": "https://amsach.github.io/site/"
     }
   ]
