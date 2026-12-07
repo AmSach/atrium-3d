@@ -92,40 +92,44 @@ indexJs = replaceBalanced(indexJs, "mf={", JSON.stringify(details));
 
 // Streamlined high-FPS GPU tier presets & crisp fast entry timing
 const xiPerf = {
-  dpr: 0.8, shaftSteps: 2, reflection: false, reflectionResolution: 0.2, reflectionRate: 6,
-  reflectionHold: true, antialias: "none", shafts: true, shaftScale: 0.5, moteScale: 0.4,
-  mistScale: 0.3, pillarLamps: 2, bloom: false, bloomScale: 0.3, exposureGain: 1.15,
+  dpr: 0.75, shaftSteps: 2, reflection: false, reflectionResolution: 0.2, reflectionRate: 6,
+  reflectionHold: true, antialias: "none", shafts: true, shaftScale: 0.45, moteScale: 0.35,
+  mistScale: 0.25, pillarLamps: 2, bloom: false, bloomScale: 0.3, exposureGain: 1.15,
   latticeCell: 9, anisotropy: 1, vegetationWind: false, treeOnly: true,
   dropItems: ["fogGlow", "mist", "dust", "lattice", "gridCeiling", "vegetation", "atriumPoints"],
-  aboutForeground: false, curtainRain: 2500, curtainForm: 10000, curtainGrain: 1.0,
+  aboutForeground: false, curtainRain: 900, curtainForm: 3200, curtainGrain: 1.0,
   fluidIterations: 1, curtainReflected: false, curtainMist: false, fogFineSmoke: false,
-  puddleDetail: false, floorRipples: false, trailGrid: 32,
+  puddleDetail: false, floorRipples: false, trailGrid: 16,
 };
 const t2Perf = {
-  dpr: 0.85, shaftSteps: 2, reflection: true, reflectionResolution: 0.2, reflectionRate: 8,
-  reflectionHold: true, antialias: "none", shafts: true, shaftScale: 0.55, moteScale: 0.45,
-  mistScale: 0.35, pillarLamps: 2, bloom: false, bloomScale: 0.3, exposureGain: 1.15,
+  dpr: 0.85, shaftSteps: 2, reflection: true, reflectionResolution: 0.2, reflectionRate: 6,
+  reflectionHold: true, antialias: "none", shafts: true, shaftScale: 0.5, moteScale: 0.4,
+  mistScale: 0.3, pillarLamps: 2, bloom: false, bloomScale: 0.3, exposureGain: 1.15,
   latticeCell: 9, anisotropy: 2, vegetationWind: false, treeOnly: true,
   dropItems: ["gridCeiling", "fogGlow", "mist", "vegetation"],
-  aboutForeground: false, curtainRain: 4000, curtainForm: 14000, curtainGrain: 1.0,
+  aboutForeground: false, curtainRain: 1400, curtainForm: 5000, curtainGrain: 1.0,
   fluidIterations: 1, curtainReflected: false, curtainMist: false, fogFineSmoke: false,
-  puddleDetail: true, floorRipples: false, trailGrid: 32,
+  puddleDetail: false, floorRipples: false, trailGrid: 20,
 };
 const t3Perf = {
-  dpr: 1, shaftSteps: 2, reflection: true, reflectionResolution: 0.25, reflectionRate: 12,
-  reflectionHold: true, antialias: "none", shafts: true, shaftScale: 0.65, moteScale: 0.5,
-  mistScale: 0.45, pillarLamps: 2, bloom: false, bloomScale: 0.3, exposureGain: 1.15,
+  dpr: 1, shaftSteps: 2, reflection: true, reflectionResolution: 0.25, reflectionRate: 8,
+  reflectionHold: true, antialias: "none", shafts: true, shaftScale: 0.6, moteScale: 0.45,
+  mistScale: 0.35, pillarLamps: 2, bloom: false, bloomScale: 0.3, exposureGain: 1.15,
   latticeCell: 9, anisotropy: 2, vegetationWind: false, treeOnly: true,
   dropItems: ["gridCeiling", "fogGlow", "mist"],
-  aboutForeground: false, curtainRain: 6000, curtainForm: 24000, curtainGrain: 1.0,
-  fluidIterations: 2, curtainReflected: false, curtainMist: true, fogFineSmoke: false,
-  puddleDetail: true, floorRipples: false, trailGrid: 48,
+  aboutForeground: false, curtainRain: 2200, curtainForm: 8000, curtainGrain: 1.0,
+  fluidIterations: 1, curtainReflected: false, curtainMist: false, fogFineSmoke: false,
+  puddleDetail: true, floorRipples: false, trailGrid: 24,
 };
 indexJs = replaceBalanced(indexJs, "var Xi={", JSON.stringify(xiPerf));
 indexJs = replaceBalanced(indexJs, ",Zi={", JSON.stringify({ 3: t3Perf, 2: t2Perf, 1: xiPerf, 0: xiPerf }));
-indexJs = replaceBalanced(indexJs, "var Op={", JSON.stringify({ hold: 200, stall: 30, letGo: 260, letGoMin: 100 }));
+indexJs = replaceBalanced(indexJs, "var Op={", JSON.stringify({ hold: 80, stall: 20, letGo: 120, letGoMin: 50 }));
 indexJs = indexJs
-  .replace(/,Hp=\d+/, ",Hp=200")
+  .replace(/,Hp=\d+/, ",Hp=100")
+  .replace(/var hp=\{[^}]+\}/, "var hp={frame:240,subject:280,chrome:110,text:140,veil:200,open:240,handoff:80,sweepIn:80,sweepOut:100}")
+  .replace(/var wp=[^;]+;function Dp/, "var wp=160,Tp=320,Ep=50;function Dp")
+  .replace(/var Np=\{[^}]+\}/, "var Np={speed:3,delay:0,scrub:!1,head:0,loop:!1,loopDelay:1.2}")
+  .replace(/decor\(e\)\{if\(qa\)return e\(\);let t=new Promise\(e=>setTimeout\(e,0\)\)\.then\(\(\)=>lo\(ro\)\)\.then\(\(\)=>\{io=!0;try\{return e\(\)\}finally\{io=!1\}\}\);return co\(t,!1\),t\}/, "decor(e){if(qa)return e();return new Promise(e=>setTimeout(e,0)).then(()=>lo(ro)).then(()=>{io=!0;try{return e()}finally{io=!1}})}")
   .replace(/timeZone:(?:`[^`]*`|"[^"]*")/g, `timeZone:${JSON.stringify(cfg.identity.timezone)}`)
   .replace(/children:(?:`India`|"India"|`San Francisco, US`|"San Francisco, US")/g, `children:${JSON.stringify(cfg.identity.location)}`)
   .replace(/(e\.kind===(?:`home`|"home")\?`\$\{Io\} - )[^`]*(`)/g, `$1${cfg.identity.roleTitle}$2`)
@@ -205,7 +209,7 @@ let AutoCipher=({text:txt})=>{
 return(0,P.jsxs)("div",{className:"pointer-events-none absolute inset-0 z-10 text-ink",ref:i,children:[(c||x)&&(l==="about"?(0,P.jsx)(t,{index:s,leaving:!c,onGone:S},"about"):(0,P.jsx)(e,{index:C.index,leaving:!c,onGone:S,onSwitched:E,switched:C.switched,switching:T},C.index)),(0,P.jsxs)("div",{className:\`\${Zu} absolute top-8 right-8 left-8 grid grid-cols-12 gap-x-6 max-md:top-5 max-md:right-5 max-md:left-5 max-md:grid-cols-4 max-md:gap-x-4 \${p} \${$f}\`,ref:f,children:[
   (0,P.jsxs)("div",{className:"grid content-start",style:{position:"relative",width:"106px",overflow:"visible"},children:[
     (0,P.jsx)("div",{"aria-hidden":!0,className:"pointer-events-none max-md:hidden",style:{position:"absolute",inset:"-16px -22px -28px -18px",background:"radial-gradient(closest-side at 42% 52%, rgba(11,10,13,0.82) 0%, rgba(11,10,13,0.42) 62%, rgba(11,10,13,0) 100%)",zIndex:-1}}),
-    (0,P.jsxs)("nav",{className:"nav-scroll pointer-events-auto",style:{display:"grid",alignContent:"start",gap:"7px",width:"106px",maxHeight:"calc(100vh - 74px)",overflowY:"auto",overflowX:"hidden",scrollbarWidth:"none",paddingBottom:"14px",fontSize:"10px",letterSpacing:"0.04em",textShadow:"0 1px 10px rgba(5,5,7,0.98)"},children:[
+    (0,P.jsxs)("nav",{className:"nav-scroll pointer-events-auto","data-lenis-prevent":!0,style:{display:"grid",alignContent:"start",gap:"5px",width:"106px",maxHeight:"calc(100vh - 70px)",overflowY:"auto",overflowX:"hidden",scrollbarWidth:"none",paddingBottom:"14px",fontSize:"10px",letterSpacing:"0.04em",textShadow:"0 1px 10px rgba(5,5,7,0.98)"},children:[
       (0,P.jsx)("span",{className:"text-ink-4",children:"[ Nav ]"}),
       (0,P.jsx)("span",{style:{display:"grid",gap:"2px"},children:[
         ["Work",ss,!c,null],
@@ -255,18 +259,48 @@ indexJs = replaceSpan(indexJs, "O=(e,t,n)=>{if(D.current.has(t))return;", "]}),!
 fs.writeFileSync(indexJsPath, indexJs);
 console.log("updated", path.basename(indexJsPath));
 
-// 1b. Update Scene-*.js efficiency (reflector MSAA 4->0, faster enter speed, snappy About camera, tight warmup watchdog)
+// 1b. Update Scene-*.js efficiency (reflector MSAA 4->0, fast sky LUT, single-graph postfx, main-pass warmup, idle loader/work throttling)
 const sceneJsPath = findAsset("Scene-");
 let sceneJs = fs.readFileSync(sceneJsPath, "utf8");
 sceneJs = sceneJs
   .replace(/samples:4/g, "samples:0")
-  .replace(/Lee=oe\(\{id:`enter`,name:`Reveal Play`,values:\{speed:[\d.]+,delay:0\}/, "Lee=oe({id:`enter`,name:`Reveal Play`,values:{speed:2.8,delay:0}")
+  .replace(/Lee=oe\(\{id:`enter`,name:`Reveal Play`,values:\{speed:[\d.]+,delay:0\}/, "Lee=oe({id:`enter`,name:`Reveal Play`,values:{speed:3.4,delay:0}")
   .replace(/treeLength:[\d.]+/g, "treeLength:1.1")
-  .replace(/var g2=6e4/, "var g2=12e3");
+  .replace(/var qZ=\d+,JZ=\d+/, "var qZ=128,JZ=64")
+  .replace(/var g2=(?:6e4|12e3|\d+),_2=\d+,v2=\d+/, "var g2=4500,_2=45,v2=1")
+  .replace(/temporalAA:!0/g, "temporalAA:!1")
+  .replace(
+    /\{scene:r,camera:i\}=t,a=\{msaa:k0\(r,i,4\),none:k0\(r,i,0\),temporal:P0\(r,i\)\},o=F0\?z0\(t\.renderer,r,i,a\.none\.pass\):void 0,s=t=>\{let r=n\(a\.none,t,void 0,o\);return\{msaa:n\(a\.msaa,t\),none:r,temporal:n\(a\.temporal,t,e\.taaSharpen\),fxaa:z1\(r\)\}\},c=s\(!0\),l=be\.bloom\?s\(!1\):c,u=new VH\(t\.renderer\);return u\.outputNode=c\.msaa/,
+    `{scene:r,camera:i}=t,qPass=k0(r,i,0),a=be.antialias==="none"?{msaa:qPass,none:qPass,temporal:qPass}:{msaa:k0(r,i,4),none:qPass,temporal:P0(r,i)},o=F0?z0(t.renderer,r,i,a.none.pass):void 0,s=t=>{let r=n(a.none,t,void 0,o);if(be.antialias==="none")return{msaa:r,none:r,temporal:r,fxaa:r};return{msaa:n(a.msaa,t),none:r,temporal:n(a.temporal,t,e.taaSharpen),fxaa:z1(r)}},c=s(!0),l=be.bloom?s(!1):c,u=new VH(t.renderer);return u.outputNode=c[be.antialias==="none"?"none":"msaa"]`
+  )
+  .replace(
+    /function f2\(e,t,n,r,i\)\{let\{pass:a\}=r;return\[\(\)=>c2\(e,t,a\.camera,\{target:a\.renderTarget,mrt:a\.getMRT\(\),depth:i,hide:\(\)=>\[\]\}\),\.\.\.se\.contexts\.map\(r=>\(\)=>c2\(e,t,n,\{target:r\.renderTarget\(n\),mrt:null,depth:r\.depth===`scene`\?i\+1:0,hide:u2\(r\)\}\)\)\]\}/,
+    `function f2(e,t,n,r,i){let{pass:a}=r;return[()=>c2(e,t,a.camera,{target:a.renderTarget,mrt:a.getMRT(),depth:i,hide:()=>[]})]}`
+  )
+  .replace(
+    /async function m2\(e,t,n\)\{if\(se\.primers\.length===0\)return;let r=Ie\(Ue\);try\{await p2\(\),await p2\(\);for\(let r=0;r<2;r\+\+\)\{n\.updateMatrixWorld\(\);let r=Y0\(\);for\(let r of se\.primers\)r\(e,t,n\);if\(Y0\(\)===r\)break;await X0\(\)\}\}finally\{r\(\)\}\}/,
+    `async function m2(e,t,n){if(se.primers.length===0)return;let r=Ie(Ue);try{await p2();n.updateMatrixWorld();let i=Y0();for(let r of se.primers)r(e,t,n);Y0()!==i&&await X0()}finally{r()}}`
+  )
+  .replace(
+    /(_W\(\(\)=>\{if\(!se\.ready\)return;)(?:if\(document\.querySelector\("\.loader:not\(\.pointer-events-none\)"\)\)\{if\(window\.__atriumPrimed\)return;window\.__atriumPrimed=!0;\}else if\(location\.pathname\.includes\("\/work\/"\)\)\{window\.__atriumWT=\(window\.__atriumWT\|\|0\)\+1;if\(window\.__atriumWT%14!==1\)return;\})?/,
+    `$1if(document.querySelector(".loader:not(.pointer-events-none)"))return;if(location.pathname.includes("/work/")){window.__atriumWT=(window.__atriumWT||0)+1;if(window.__atriumWT%14!==1)return;}`
+  )
+  .replace(
+    /a&&se\.ready&&(?:!location\.pathname\.includes\("\/work\/"\)&&\(!document\.querySelector\("\.loader:not\(\.pointer-events-none\)"\)\|\|!window\.__atriumRef1\)&&\(window\.__atriumRef1=!0,a\(i,e,t,U6\(\),H6\(\)\)\)|a\(i,e,t,U6\(\),H6\(\)\))/g,
+    `a&&se.ready&&!location.pathname.includes("/work/")&&!document.querySelector(".loader:not(.pointer-events-none)")&&a(i,e,t,U6(),H6())`
+  )
+  .replace(
+    /c&&se\.ready&&o\.current\?\.visible&&c\(s,e,t\)/g,
+    `c&&se.ready&&o.current?.visible&&!location.pathname.includes("/work/")&&!document.querySelector(".loader:not(.pointer-events-none)")&&c(s,e,t)`
+  )
+  .replace(
+    /let S=x>0\?\[s\.kernel\]:\[\],C=y5\.fluid\?\[\]:o\.step\(m,w\);SJ\(v,\[\.\.\.C,a\.fadeImpacts,a\.update,a\.scatter,\.\.\.y,\.\.\.S\]\)/,
+    `if((document.querySelector(".loader:not(.pointer-events-none)")&&T.current)||location.pathname.includes("/work/"))return;let S=x>0?[s.kernel]:[],C=y5.fluid?[]:o.step(m,w);SJ(v,[...C,a.fadeImpacts,a.update,a.scatter,...y,...S])`
+  );
 fs.writeFileSync(sceneJsPath, sceneJs);
 console.log("updated", path.basename(sceneJsPath));
 
-// 1c. Update Project.shell-*.js gallery map H + crisp responsive scrolling without backdrop blur lag
+// 1c. Update Project.shell-*.js gallery map H + pure hardware compositor scroll (zero Lenis wheel hijack)
 const psPath = findAsset("Project.shell-");
 let ps = fs.readFileSync(psPath, "utf8");
 const mediaMap = {};
@@ -279,9 +313,9 @@ for (const p of cfg.projects) {
 }
 ps = replaceBalanced(ps, "var H={", JSON.stringify(mediaMap));
 ps = ps
-  .replace(/var I=\{page:\d+,rise:\d+\},L=\{line:\d+,fact:\d+\}/, "var I={page:140,rise:320},L={line:8,fact:12}")
+  .replace(/var I=\{page:\d+,rise:\d+\},L=\{line:\d+,fact:\d+\}/, "var I={page:100,rise:220},L={line:8,fact:12}")
   .replace(/var le=\.14/, "var le=.04")
-  .replace(/Ne=\{blur:[\d.]+,dim:[\d.]+,scrollLerp:[\d.]+\}/, "Ne={blur:0,dim:.82,scrollLerp:.28}")
+  .replace(/Ne=\{blur:[\d.]+,dim:[\d.]+,scrollLerp:[\d.]+\}/, "Ne={blur:0,dim:.82,scrollLerp:1}")
   .replace(/duration-\[1600ms\]/g, "duration-[350ms]")
   .replace(/`Got a project like this in mind\?`/g, "`Want to build something impossible?`")
   .replace(/`Start a project →`/g, "`Get in touch →`")
@@ -312,6 +346,19 @@ function ProjectLeftColumn({index:e,activeSlide,slideCount,onPickSlide}){
   let it=t[e],{headline:n,line:r,live:i,tags:o=[]}=s[it.id],st=Z3[it.id],caps=s[it.id]?.captions||[];
   let[tab,setTab]=(0,S.useState)("story");
   let[stepIdx,setStepIdx]=(0,S.useState)(0);
+  let asideRef=(0,S.useRef)(null);
+  let[stickyTop,setStickyTop]=(0,S.useState)("9vh");
+  (0,S.useLayoutEffect)(()=>{
+    let measure=()=>{
+      let el=asideRef.current;
+      if(!el)return;
+      let vh=window.innerHeight||720,h=el.offsetHeight,topBase=Math.round(vh*0.09);
+      setStickyTop(h+topBase+20<=vh?"9vh":\`\${Math.round(vh-h-20)}px\`);
+    };
+    measure();
+    window.addEventListener("resize",measure);
+    return()=>window.removeEventListener("resize",measure);
+  },[e,tab,stepIdx]);
   let switchSlide=(idx)=>{setTab("slides");onPickSlide(idx);};
   let tabBtn=(active)=>({
     background:"none",
@@ -327,7 +374,7 @@ function ProjectLeftColumn({index:e,activeSlide,slideCount,onPickSlide}){
     transition:"color .18s ease, border-color .18s ease"
   });
   let steps=st?.architecture||[],notes=st?.notes||[],cmp=st?.compare||[];
-  return(0,C.jsxs)("aside",{className:"nav-scroll pointer-events-auto",style:{gridColumn:"2 / span 4",position:"sticky",top:"9vh",maxHeight:"calc(100vh - 22vh)",overflowY:"auto",overflowX:"hidden",scrollbarWidth:"none",alignSelf:"start",paddingLeft:"14px",paddingRight:"16px",paddingBottom:"12px",display:"grid",alignContent:"start",gap:"13px"},children:[
+  return(0,C.jsxs)("aside",{ref:asideRef,className:"pointer-events-auto",style:{gridColumn:"2 / span 4",position:"sticky",top:stickyTop,alignSelf:"start",paddingLeft:"14px",paddingRight:"16px",paddingBottom:"14px",display:"grid",alignContent:"start",gap:"13px"},children:[
     (0,C.jsx)(O,{}),
     (0,C.jsx)("h1",{className:d,style:{fontSize:"clamp(23px,2.2vw,33px)",lineHeight:1.12,margin:0},...p("title"),children:n??it.title}),
     (0,C.jsx)("p",{className:"font-body text-ink-2",style:{fontSize:"14.5px",lineHeight:1.52,margin:0,color:"#dfdcd5"},...p("text"),children:r}),
@@ -378,9 +425,9 @@ function ProjectLeftColumn({index:e,activeSlide,slideCount,onPickSlide}){
         ]})
       ]})
     ]}):null,
-    st&&tab!=="slides"&&notes[activeSlide]?(0,C.jsxs)("button",{type:"button",onClick:()=>setTab("slides"),style:{textAlign:"left",background:"none",border:"none",borderLeft:"2px solid rgba(226,255,63,0.45)",padding:"2px 0 2px 10px",cursor:"pointer",display:"grid",gap:"2px"},children:[
+    st&&tab!=="slides"&&notes[activeSlide]?(0,C.jsxs)("button",{type:"button",onClick:()=>setTab("slides"),style:{textAlign:"left",background:"none",border:"none",borderLeft:"2px solid rgba(226,255,63,0.45)",padding:"2px 0 2px 10px",cursor:"pointer",display:"grid",alignContent:"start",gap:"4px",minHeight:"6.2em"},children:[
       (0,C.jsx)("span",{className:"font-readout",style:{fontSize:"9.5px",color:"#e2ff3f",letterSpacing:"0.07em"},children:\`ACTIVE RIGHT VISUAL 0\${activeSlide+1} -> READ BREAKDOWN\`}),
-      (0,C.jsx)("span",{className:"font-body",style:{fontSize:"12.5px",color:"#b8b3ac",lineHeight:1.4},children:notes[activeSlide].slice(0,115)+(notes[activeSlide].length>115?"...":"")})
+      (0,C.jsx)("span",{className:"font-body",style:{fontSize:"12.5px",color:"#b8b3ac",lineHeight:1.45},children:notes[activeSlide]})
     ]}):null,
     (0,C.jsx)(g,{index:e}),
     i||o.length>0?(0,C.jsx)(h,{live:i,tags:o}):(0,C.jsx)("span",{hidden:!0,...p("meta")})
@@ -500,7 +547,7 @@ function M(e){
     let el=rightRef.current?.querySelector(\`[data-slide="\${idx}"]\`);
     if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
   };
-  return(0,C.jsx)(b,{...e,back:!1,overlay:(0,C.jsx)(u,{}),children:(0,C.jsxs)("article",{className:"grid grid-cols-12 gap-x-6 px-8",style:{paddingTop:"10vh",paddingBottom:"4vh",alignItems:"start"},...p("page"),children:[
+  return(0,C.jsx)(b,{...e,back:!1,overlay:null,children:(0,C.jsxs)("article",{className:"grid grid-cols-12 gap-x-6 px-8",style:{paddingTop:"10vh",paddingBottom:"4vh",alignItems:"start"},...p("page"),children:[
     (0,C.jsx)(ProjectLeftColumn,{index:e.index,activeSlide,slideCount:a.length,onPickSlide}),
     (0,C.jsxs)("div",{ref:rightRef,className:"col-span-6 col-start-7",style:{display:"grid",gap:"10vh",paddingBottom:"18vh"},children:[
       isAll?(0,C.jsx)(All117Catalog,{}):null,
@@ -541,25 +588,33 @@ aboutJs = aboutJs
   .replace(/\{className:C,children:h\.email\}/g, `{className:C,style:{fontSize:\`clamp(14px,1.2vw,18px)\`},children:h.email}`)
   .replace(/\{className:C,children:S\}/g, `{className:C,style:{fontSize:\`clamp(14px,1.2vw,18px)\`},children:S}`)
   .replace(/duration:1800/g, "duration:420")
-  .replace(/className:`\$\{M\} grid (?:min-h-\[\d+vh\] )?content-start justify-items-start (?:pt-\[\d+vh\] )?max-md:pt-\[62vh\]`(?:,style:\{[^}]+\})?/g, `className:\`\${M} grid content-start justify-items-start max-md:pt-[62vh]\`,style:{paddingTop:\`14vh\`,minHeight:\`94vh\`,paddingBottom:\`4vh\`}`);
+  .replace(/className:`\$\{M\} grid (?:min-h-\[\d+vh\] )?content-start justify-items-start (?:pt-\[\d+vh\] )?max-md:pt-\[62vh\]`(?:,style:\{[^}]+\})?/g, `className:\`\${M} grid content-start justify-items-start max-md:pt-[62vh]\`,style:{paddingTop:\`19vh\`,minHeight:\`94vh\`,paddingBottom:\`4vh\`}`);
 
 aboutJs = replaceSpan(
   aboutJs,
   "(0,_.jsx)(`h1`,",
   ",...l(`meta`)",
-  `(0,_.jsx)(\`h1\`,{className:\`\${v} mt-5 text-[56px] max-md:mt-4 max-md:text-[34px]\`,style:{fontSize:\`clamp(28px,3.1vw,42px)\`,lineHeight:1.08},...l(\`title\`),children:n.headline}),n.intro&&(0,_.jsx)(\`p\`,{className:\`\${d} mt-5 text-ink-2\`,style:{maxWidth:\`34rem\`,lineHeight:1.55},...l(\`text\`),children:n.intro}),(0,_.jsx)(\`div\`,{className:\`mt-8 w-full max-md:mt-6\`,style:{marginTop:\`2rem\`}`
+  `(0,_.jsx)(\`h1\`,{className:\`\${v} mt-6 text-[56px] max-md:mt-4 max-md:text-[34px]\`,style:{fontSize:\`clamp(32px,3.8vw,52px)\`,lineHeight:1.06,maxWidth:\`16ch\`},...l(\`title\`),children:n.headline}),(0,_.jsx)(\`span\`,{hidden:!0,...l(\`text\`)}),(0,_.jsx)(\`div\`,{className:\`mt-10 w-full max-md:mt-7\`,style:{marginTop:\`2.8rem\`}`
 );
 
 fs.writeFileSync(aboutJsPath, aboutJs);
 console.log("updated", path.basename(aboutJsPath));
 
-// 3. Update index.html + inject crisp interlinking hover & live pulse CSS animations
+// 3. Update index.html + inject crisp interlinking hover, high-priority Scene preload, and core GLB/LTC preloads
+const ltcFile = fs.readdirSync(path.join(ROOT, "assets")).find((f) => f.startsWith("Atrium.ltc-") && f.endsWith(".bin"));
 let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 html = html.replace(/<title>[^<]*<\/title>/, `<title>${cfg.identity.name} - ${cfg.identity.roleTitle}</title>`);
 html = html.replace(/<meta name="robots" content="noindex,nofollow">\s*/g, "");
 html = html.replace(/<div style="position:fixed;left:50%;bottom:4px;.*?PRIVATE STUDY COPY.*?<\/div>\s*/gs, "");
 html = html.replace(/<style id="atrium-hud-fx">[\s\S]*?<\/style>\s*/g, "");
-const hudCss = `<style id="atrium-hud-fx">@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}.nav-scroll::-webkit-scrollbar{display:none}.portal-link{position:relative;display:inline-flex;align-items:center;gap:4px;transition:transform .22s cubic-bezier(.16,1,.3,1),color .18s ease}.portal-link::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:#e2ff3f;transform:scaleX(0);transform-origin:0 50%;transition:transform .24s cubic-bezier(.16,1,.3,1)}.portal-link:hover{transform:translateX(4px);color:#f4f2ee}.portal-link:hover::after{transform:scaleX(1)}.index-row-linked{color:#e2ff3f!important;transform:translateX(6px)}</style>\n</head>`;
+html = html.replace(/<link[^>]*data-atrium-preload="1"[^>]*>\s*/g, "");
+html = html.replace(/<link([^>]*Scene-[^>]*rel="modulepreload"[^>]*)>/i, (m) => m.replace(/fetchpriority="low"/i, 'fetchpriority="high"'));
+const preloadTags = [
+  `<link data-atrium-preload="1" rel="preload" href="/atrium-3d/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />`,
+  ltcFile ? `<link data-atrium-preload="1" rel="preload" href="/atrium-3d/assets/${ltcFile}" as="fetch" fetchpriority="high" crossorigin />` : "",
+  `<link data-atrium-preload="1" rel="preload" href="/atrium-3d/models/atrium/scene.glb" as="fetch" fetchpriority="high" crossorigin />`,
+].filter(Boolean).join("\n    ");
+const hudCss = `${preloadTags}\n  <style id="atrium-hud-fx">@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}.nav-scroll::-webkit-scrollbar{display:none}.portal-link{position:relative;display:inline-flex;align-items:center;gap:4px;transition:transform .22s cubic-bezier(.16,1,.3,1),color .18s ease}.portal-link::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:#e2ff3f;transform:scaleX(0);transform-origin:0 50%;transition:transform .24s cubic-bezier(.16,1,.3,1)}.portal-link:hover{transform:translateX(4px);color:#f4f2ee}.portal-link:hover::after{transform:scaleX(1)}.index-row-linked{color:#e2ff3f!important;transform:translateX(6px)}</style>\n</head>`;
 html = html.replace(/<\/head>/, hudCss);
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 console.log("updated index.html");

@@ -7,6 +7,19 @@ function ProjectLeftColumn({index:e,activeSlide,slideCount,onPickSlide}){
   let it=t[e],{headline:n,line:r,live:i,tags:o=[]}=s[it.id],st=Z3[it.id],caps=s[it.id]?.captions||[];
   let[tab,setTab]=(0,S.useState)("story");
   let[stepIdx,setStepIdx]=(0,S.useState)(0);
+  let asideRef=(0,S.useRef)(null);
+  let[stickyTop,setStickyTop]=(0,S.useState)("9vh");
+  (0,S.useLayoutEffect)(()=>{
+    let measure=()=>{
+      let el=asideRef.current;
+      if(!el)return;
+      let vh=window.innerHeight||720,h=el.offsetHeight,topBase=Math.round(vh*0.09);
+      setStickyTop(h+topBase+20<=vh?"9vh":`${Math.round(vh-h-20)}px`);
+    };
+    measure();
+    window.addEventListener("resize",measure);
+    return()=>window.removeEventListener("resize",measure);
+  },[e,tab,stepIdx]);
   let switchSlide=(idx)=>{setTab("slides");onPickSlide(idx);};
   let tabBtn=(active)=>({
     background:"none",
@@ -22,7 +35,7 @@ function ProjectLeftColumn({index:e,activeSlide,slideCount,onPickSlide}){
     transition:"color .18s ease, border-color .18s ease"
   });
   let steps=st?.architecture||[],notes=st?.notes||[],cmp=st?.compare||[];
-  return(0,C.jsxs)("aside",{className:"nav-scroll pointer-events-auto",style:{gridColumn:"2 / span 4",position:"sticky",top:"9vh",maxHeight:"calc(100vh - 22vh)",overflowY:"auto",overflowX:"hidden",scrollbarWidth:"none",alignSelf:"start",paddingLeft:"14px",paddingRight:"16px",paddingBottom:"12px",display:"grid",alignContent:"start",gap:"13px"},children:[
+  return(0,C.jsxs)("aside",{ref:asideRef,className:"pointer-events-auto",style:{gridColumn:"2 / span 4",position:"sticky",top:stickyTop,alignSelf:"start",paddingLeft:"14px",paddingRight:"16px",paddingBottom:"14px",display:"grid",alignContent:"start",gap:"13px"},children:[
     (0,C.jsx)(O,{}),
     (0,C.jsx)("h1",{className:d,style:{fontSize:"clamp(23px,2.2vw,33px)",lineHeight:1.12,margin:0},...p("title"),children:n??it.title}),
     (0,C.jsx)("p",{className:"font-body text-ink-2",style:{fontSize:"14.5px",lineHeight:1.52,margin:0,color:"#dfdcd5"},...p("text"),children:r}),
@@ -73,9 +86,9 @@ function ProjectLeftColumn({index:e,activeSlide,slideCount,onPickSlide}){
         ]})
       ]})
     ]}):null,
-    st&&tab!=="slides"&&notes[activeSlide]?(0,C.jsxs)("button",{type:"button",onClick:()=>setTab("slides"),style:{textAlign:"left",background:"none",border:"none",borderLeft:"2px solid rgba(226,255,63,0.45)",padding:"2px 0 2px 10px",cursor:"pointer",display:"grid",gap:"2px"},children:[
+    st&&tab!=="slides"&&notes[activeSlide]?(0,C.jsxs)("button",{type:"button",onClick:()=>setTab("slides"),style:{textAlign:"left",background:"none",border:"none",borderLeft:"2px solid rgba(226,255,63,0.45)",padding:"2px 0 2px 10px",cursor:"pointer",display:"grid",alignContent:"start",gap:"4px",minHeight:"6.2em"},children:[
       (0,C.jsx)("span",{className:"font-readout",style:{fontSize:"9.5px",color:"#e2ff3f",letterSpacing:"0.07em"},children:`ACTIVE RIGHT VISUAL 0${activeSlide+1} -> READ BREAKDOWN`}),
-      (0,C.jsx)("span",{className:"font-body",style:{fontSize:"12.5px",color:"#b8b3ac",lineHeight:1.4},children:notes[activeSlide].slice(0,115)+(notes[activeSlide].length>115?"...":"")})
+      (0,C.jsx)("span",{className:"font-body",style:{fontSize:"12.5px",color:"#b8b3ac",lineHeight:1.45},children:notes[activeSlide]})
     ]}):null,
     (0,C.jsx)(g,{index:e}),
     i||o.length>0?(0,C.jsx)(h,{live:i,tags:o}):(0,C.jsx)("span",{hidden:!0,...p("meta")})
@@ -195,7 +208,7 @@ function M(e){
     let el=rightRef.current?.querySelector(`[data-slide="${idx}"]`);
     if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
   };
-  return(0,C.jsx)(b,{...e,back:!1,overlay:(0,C.jsx)(u,{}),children:(0,C.jsxs)("article",{className:"grid grid-cols-12 gap-x-6 px-8",style:{paddingTop:"10vh",paddingBottom:"4vh",alignItems:"start"},...p("page"),children:[
+  return(0,C.jsx)(b,{...e,back:!1,overlay:null,children:(0,C.jsxs)("article",{className:"grid grid-cols-12 gap-x-6 px-8",style:{paddingTop:"10vh",paddingBottom:"4vh",alignItems:"start"},...p("page"),children:[
     (0,C.jsx)(ProjectLeftColumn,{index:e.index,activeSlide,slideCount:a.length,onPickSlide}),
     (0,C.jsxs)("div",{ref:rightRef,className:"col-span-6 col-start-7",style:{display:"grid",gap:"10vh",paddingBottom:"18vh"},children:[
       isAll?(0,C.jsx)(All117Catalog,{}):null,
